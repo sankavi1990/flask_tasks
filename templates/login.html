@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<h4 class="text-primary">Task 12 – Login System</h4>
+<hr>
+<form method="POST">
+    <input class="form-control mb-2" name="username" placeholder="Username" required>
+    <input class="form-control mb-2" type="password" name="password" placeholder="Password" required>
+    <button class="btn btn-primary">Login</button>
+</form>
+{% endblock %}

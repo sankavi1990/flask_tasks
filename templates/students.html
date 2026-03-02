@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Student List{% endblock %}
+
+{% block content %}
+<h4 class="text-info">Tasks 14/16/17/18 – Students</h4>
+<hr>
+
+<!-- Search Form -->
+<form method="GET" class="mb-3">
+    <input type="text" name="search" class="form-control" placeholder="Search by name" value="{{ search }}">
+</form>
+
+<!-- Student Table -->
+<table class="table table-bordered">
+<tr>
+    <th>ID</th><th>Name</th><th>Age</th><th>Course</th><th>Action</th>
+</tr>
+{% for student in students %}
+<tr>
+    <td>{{ student.id }}</td>
+    <td>{{ student.name }}</td>
+    <td>{{ student.age }}</td>
+    <td>{{ student.course }}</td>
+    <td>
+        <a href="{{ url_for('edit_student', id=student.id) }}" class="btn btn-warning btn-sm">Edit</a>
+        <!-- Delete Button triggers modal -->
+        <button class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#deleteModal{{ student.id }}">
+            Delete
+        </button>
+
+        <!-- Delete Confirmation Modal -->
+        <div class="modal fade" id="deleteModal{{ student.id }}" tabindex="-1" aria-labelledby="deleteLabel{{ student.id }}" aria-hidden="true">
+          <div class="modal-dialog">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title" id="deleteLabel{{ student.id }}">Confirm Delete</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+              <div class="modal-body">
+                Are you sure you want to delete <strong>{{ student.name }}</strong>?
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <a href="{{ url_for('delete_student', id=student.id) }}" class="btn btn-danger">Yes, Delete</a>
+              </div>
+            </div>
+          </div>
+        </div>
+    </td>
+</tr>
+{% endfor %}
+</table>
+
+<!-- Pagination -->
+{% if total_pages > 1 %}
+<div class="mt-3">
+{% for p in range(1, total_pages+1) %}
+    <a href="{{ url_for('students') }}?page={{p}}&search={{ search }}" class="btn {% if page==p %}btn-primary{% else %}btn-light{% endif %} m-1">{{p}}</a>
+{% endfor %}
+</div>
+{% endif %}
+
+<a href="{{ url_for('dashboard') }}" class="btn btn-secondary mt-3">Back</a>
+{% endblock %}

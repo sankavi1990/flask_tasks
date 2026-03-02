@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Edit Student{% endblock %}
+
+{% block content %}
+<h4 class="text-danger">Task 15 – Edit Student</h4>
+<hr>
+<form method="POST">
+    <input class="form-control mb-2" name="name" value="{{ student.name }}" required>
+    <input class="form-control mb-2" type="number" name="age" value="{{ student.age }}" required>
+    <input class="form-control mb-2" name="course" value="{{ student.course }}" required>
+    <button class="btn btn-primary">Update</button>
+</form>
+<a href="{{ url_for('students') }}" class="btn btn-secondary mt-3">Back</a>
+{% endblock %}

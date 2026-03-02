@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Feedback{% endblock %}
+
+{% block content %}
+<h4 class="text-success">Task 19 – Feedback Form</h4>
+<hr>
+<form method="POST">
+    <input class="form-control mb-2" name="name" placeholder="Your Name" required>
+    <textarea class="form-control mb-2" name="message" placeholder="Your Feedback" required></textarea>
+    <button class="btn btn-success">Submit</button>
+</form>
+<a href="{{ url_for('dashboard') }}" class="btn btn-secondary mt-3">Back</a>
+{% endblock %}
